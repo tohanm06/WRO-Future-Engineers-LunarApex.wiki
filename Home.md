@@ -1,5 +1,6 @@
 # Welcome to the LunarApex-Documentation wiki!
 
-`#import lunr_apex;`
+## Judging secions:
 
-[Mob](https://github.com/tohanm06/LunarApex-Documentation/wiki/Mobility-Management)
+
+1. [Mobility Management](https://github.com/tohanm06/LunarApex-Documentation/wiki/Mobility-Management)
