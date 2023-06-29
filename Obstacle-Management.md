@@ -15,22 +15,18 @@ Our approach for the Obstacle Challenge was devised into steps:
 > * Create a map or representation of the track and the positions of the traffic signs.
 > * Keep track of the vehicle's current position and orientation on the map.
 
-4. Path Planning:
-> * Define an algorithm to plan the optimal path for completing three laps based on the starting direction and the positions of the traffic signs.
-> * Consider the rules for following the green and red signs and the decision based on the last sign of the second round.
-
-5. Obstacle Detection and Avoidance:
+4. Obstacle Detection and Avoidance:
 > * Continuously monitor the sensors to detect the color of the traffic signs.
 > * If a green sign is detected, adjust the vehicle's position to keep to the left side of the lane.
 > * If a red sign is detected, adjust the vehicle's position to keep to the right side of the lane.
 > * If the last sign of the second round is reached, make the decision to continue in the same direction (green sign) or turn around (red sign).
 
-6. Motor Control and Navigation:
+5. Motor Control and Navigation:
 > * Based on the planned path and the detected traffic signs, control the motors or actuators of the vehicle to navigate through the track.
 > * Implement appropriate motor control algorithms to follow the planned path and adjust the position based on the detected signs.
 > * Use feedback control mechanisms to ensure accurate navigation and adherence to the lane sides.
 
-7. Iterative Process:
+6. Iterative Process:
 > * Continuously iterate through steps 4-6 to dynamically adjust the planned path, respond to the detected signs, and complete three laps while avoiding obstacles and following the lane sides.
 
 
