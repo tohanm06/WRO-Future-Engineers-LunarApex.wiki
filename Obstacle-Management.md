@@ -1,4 +1,4 @@
-Our approach for the Obstacle Challenge was devised into steps:
+## Our approach for the Obstacle Challenge was devised into steps:
 
 1. Define the Obstacle Course:
 > * The course consists of a track with randomly placed green and red traffic signs.
@@ -29,53 +29,21 @@ Our approach for the Obstacle Challenge was devised into steps:
 6. Iterative Process:
 > * Continuously iterate through steps 4-6 to dynamically adjust the planned path, respond to the detected signs, and complete three laps while avoiding obstacles and following the lane sides.
 
-A simple flow diagram is shown below:
+## A simple flow diagram is shown below:
 
-                       +----------------------------------+
-                       |         Setup (once)             |
-                       +----------------------------------+
-                                |
-                                v
-+-----------------+     +-----------------+     +-----------------+
-|   loop()        |---->|   deterorei()   |---->|    forward()    |
-+-----------------+     +-----------------+     +-----------------+
-                                |
-                                v
-                       +------------------+
-                       |    anglec()      |
-                       +------------------+
-                                |
-                                v
-                          +----------+
-                          | distance()|
-                          +----------+
-                                |
-                                v
-+-----------------+     +-----------------+     +-----------------+
-|   if (clockwise) |---->|     while       |---->|   head.write()  |
-+-----------------+     +-----------------+     +-----------------+
-         |                          |
-         v                          v
-+-----------------+     +-----------------+
-|    if (cor<12)   |     |   head.write()  |
-+-----------------+     +-----------------+
-         |                          |
-         v                          v
-     +--------+               +-------+
-     | delay  |               |  break|
-     +--------+               +-------+
-The code begins in the setup() function, where various pins are initialized and the MPU6050 sensor is started.
-The loop() function is executed continuously, and the robot starts moving forward with forward() function.
-The robot's orientation is checked by calling anglec() to get the current angle using the MPU6050 sensor.
-If clockwise is true, the robot turns right to scan for obstacles while keeping track of the number of turns with cor.
-If distance(trigright, echoright) >= 100 (obstacle detected on the right), the robot keeps turning right until it reaches the desired angle, adjusting the head position using head.write().
-Otherwise, the robot adjusts its head position based on the detected error and moves forward with forward().
-If clockwise is false, the robot turns left to scan for obstacles while keeping track of the number of turns with cor.
-If distance(trigleft, echoleft) >= 100 (obstacle detected on the left), the robot keeps turning left until it reaches the desired angle, adjusting the head position using head.write().
-Otherwise, the robot adjusts its head position based on the detected error and moves forward with forward().
-If cor is less than 12, the robot continues scanning for obstacles. Otherwise, it breaks out of the loop and stops moving.
-Finally, the robot stops by setting both motor pins LOW.cv
+![image](https://github.com/tohanm06/LunarApex-Documentation/assets/127814838/0ad3e498-f932-4f14-a4d8-aaf85bfc09ce)
+
+1. The code begins in the setup() function, where various pins are initialized and the MPU6050 sensor is started.
+2. The loop() function is executed continuously, and the robot starts moving forward with forward() function.
+3. The robot's orientation is checked by calling anglec() to get the current angle using the MPU6050 sensor.
+4. If clockwise is true, the robot turns right to scan for obstacles while keeping track of the number of turns with cor.
+5. If distance(trigright, echoright) >= 100 (obstacle detected on the right), the robot keeps turning right until it reaches the desired angle, adjusting the head position using head.write().
+6. Otherwise, the robot adjusts its head position based on the detected error and moves forward with forward().
+7. If clockwise is false, the robot turns left to scan for obstacles while keeping track of the number of turns with cor.
+8. If distance(trigleft, echoleft) >= 100 (obstacle detected on the left), the robot keeps turning left until it reaches the desired angle, adjusting the head position using head.write().
+9. Otherwise, the robot adjusts its head position based on the detected error and moves forward with forward().
+10. If cor is less than 12, the robot continues scanning for obstacles. Otherwise, it breaks out of the loop and stops moving.
+11. Finally, the robot stops by setting both motor pins LOW.cv
 
 
-
-Using these steps, we were able to utlize our skills and put it into code: [WRO_pixyXarduino_circle_V1](https://github.com/tohanm06/LunarApex-Documentation/blob/main/src/WRO_pixyXarduino_circle_V1.ino)
+### Using these steps, we were able to utlize our skills and put it into code: [WRO_pixyXarduino_circle_V1](https://github.com/tohanm06/LunarApex-Documentation/blob/main/src/WRO_pixyXarduino_circle_V1.ino)
